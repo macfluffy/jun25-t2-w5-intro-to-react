@@ -1,6 +1,7 @@
 // Component Imports
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+//import Hello from "./components/Hello";
 import {DevCard, Name} from "./components/DevCard";
 
 // Let's say we have some info we got from the database
@@ -32,7 +33,7 @@ const developers = [
 function App() {
   return (
     <>
-      <Header />
+      <Header name = "User" />
       <main>
         {
           developers.map((dev) => (

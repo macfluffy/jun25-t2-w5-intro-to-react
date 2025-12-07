@@ -1,4 +1,6 @@
+import { useState } from "react";
 import styled from "styled-components";
+import {useTheme} from "../context/ThemeContext";
 
 const Card = styled.div`
     border: 1px solid #434343;
@@ -16,8 +18,22 @@ const Name = styled.h3`
 
 // Using props method
 function DevCard({name, role, seniority, isMentor}) {
-  return (
-    <Card>
+    const {theme} = useTheme();
+    
+    // const [constName, functionThatSetsTheValue] = useState(defaultValue)
+    const [isFavourite, setIsFavourite] = useState(false);
+
+    function handleToggleFavourite() {
+        setIsFavourite((previousValue) => !previousValue);
+    }
+
+    return (
+    <Card 
+        style = {{
+            background: theme === "dark" ? "#2b1f1fff" : "#cfb7b7ff",
+            color: theme === "dark" ? "#ffffff" : "#000000"
+        }}
+    >
       <Name>{name}</Name>
       <p>{role}</p>
       <small>{seniority}</small>
@@ -29,6 +45,12 @@ function DevCard({name, role, seniority, isMentor}) {
             </span>
         )
       }
+      <button onClick = {handleToggleFavourite}>
+        {
+            isFavourite ? "Remove as favourite" : "Add as favourite"
+        }
+      </button>
+      {/*<Options seniority = {seniority}></Options>*/}
     </Card>
   )
 }
