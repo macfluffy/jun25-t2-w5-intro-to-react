@@ -14,12 +14,11 @@ const Name = styled.h3`
     font-size: 1.1rem;
 `;
 
-function DevCard() {
-  const name = "React Devs";
+function DevCard({name, role}) {
   return (
     <Card>
       <Name>{name}</Name>
-      <p>Loves Node, is now learning React.</p>
+      <p>{role}</p>
     </Card>
   )
 }
