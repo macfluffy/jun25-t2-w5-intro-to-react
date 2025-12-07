@@ -14,11 +14,12 @@ const Name = styled.h3`
     font-size: 1.1rem;
 `;
 
-function DevCard({name, role}) {
+function DevCard({name, role, seniority}) {
   return (
     <Card>
       <Name>{name}</Name>
       <p>{role}</p>
+      <small>{seniority}</small>
     </Card>
   )
 }

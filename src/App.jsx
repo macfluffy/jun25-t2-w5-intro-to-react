@@ -5,9 +5,9 @@ import DevCard from "./components/DevCard";
 
 // Let's say we have some info we got from the database
 const developers = [
-  {id: 1,  name: "Alice",  role: "Loves node, now learning React."},
-  {id: 2,  name: "Bob",  role: "Express wizard! Exploring Front-end."},
-  {id: 3,  name: "Charlie",  role: "Fullstack Learner, JS everywhere."}
+  {id: 1,  name: "Alice",  role: "Loves node, now learning React.", senriority: "Senior"},
+  {id: 2,  name: "Bob",  role: "Express wizard! Exploring Front-end.", senriority: "Mid"},
+  {id: 3,  name: "Charlie",  role: "Fullstack Learner, JS everywhere.", senriority: "Junior"}
 ];
 
 // Main Website
@@ -22,6 +22,7 @@ function App() {
               key = {dev.id}
               name = {dev.name}
               role = {dev.role}
+              seniority = {dev.senriority}
             />
           ))
         }
