@@ -14,14 +14,27 @@ const Name = styled.h3`
     font-size: 1.1rem;
 `;
 
-function DevCard({name, role, seniority}) {
+// Using props method
+// function DevCard({name, role, seniority}) {
+//   return (
+//     <Card>
+//       <Name>{name}</Name>
+//       <p>{role}</p>
+//       <small>{seniority}</small>
+//     </Card>
+//   )
+// }
+
+// Using the idea of props:children
+function DevCard({children}) {
   return (
     <Card>
-      <Name>{name}</Name>
-      <p>{role}</p>
-      <small>{seniority}</small>
+      {children}
     </Card>
   )
 }
 
-export default DevCard;
+export {
+    DevCard,
+    Name
+};

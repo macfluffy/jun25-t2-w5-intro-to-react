@@ -1,7 +1,7 @@
 // Component Imports
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import DevCard from "./components/DevCard";
+import {DevCard, Name} from "./components/DevCard";
 
 // Let's say we have some info we got from the database
 const developers = [
@@ -16,7 +16,7 @@ function App() {
     <>
       <Header />
       <main>
-        {
+        {/* Using props {
           developers.map((dev) => (
             <DevCard
               key = {dev.id}
@@ -25,7 +25,23 @@ function App() {
               seniority = {dev.senriority}
             />
           ))
-        }
+        } */}
+        <DevCard>
+          <Name>Alice</Name>
+          <p>Loves node, now learning React.</p>
+          <small>Mid</small>
+        </DevCard>
+        <DevCard>
+          <Name>Bob</Name>
+          <p>Express wizard! Exploring Front-end</p>
+          <small>Senior</small>
+          <p>Here is a new badge</p>
+        </DevCard>
+        <DevCard>
+          <Name>Charlie</Name>
+          <p>Fullstack Learner, JS everywhere.</p>
+          <small>Junior</small>
+        </DevCard>
       </main>
       <Footer />
     </>
