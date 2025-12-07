@@ -5,9 +5,27 @@ import {DevCard, Name} from "./components/DevCard";
 
 // Let's say we have some info we got from the database
 const developers = [
-  {id: 1,  name: "Alice",  role: "Loves node, now learning React.", senriority: "Senior"},
-  {id: 2,  name: "Bob",  role: "Express wizard! Exploring Front-end.", senriority: "Mid"},
-  {id: 3,  name: "Charlie",  role: "Fullstack Learner, JS everywhere.", senriority: "Junior"}
+  {
+    id: 1,  
+    name: "Alice",  
+    role: "Loves node, now learning React.", 
+    senriority: "Senior",
+    isMentor: true
+  },
+  {
+    id: 2,  
+    name: "Bob",  
+    role: "Express wizard! Exploring Front-end.", 
+    senriority: "Mid",
+    isMentor: false
+  },
+  {
+    id: 3,  
+    name: "Charlie",  
+    role: "Fullstack Learner, JS everywhere.", 
+    senriority: "Junior",
+    isMentor: false
+  }
 ];
 
 // Main Website
@@ -16,17 +34,18 @@ function App() {
     <>
       <Header />
       <main>
-        {/* Using props {
+        {
           developers.map((dev) => (
             <DevCard
               key = {dev.id}
               name = {dev.name}
               role = {dev.role}
               seniority = {dev.senriority}
+              isMentor = {dev.isMentor}
             />
           ))
-        } */}
-        <DevCard>
+        }
+        {/* Implementing the props.children + props method <DevCard>
           <Name>Alice</Name>
           <p>Loves node, now learning React.</p>
           <small>Mid</small>
@@ -41,7 +60,7 @@ function App() {
           <Name>Charlie</Name>
           <p>Fullstack Learner, JS everywhere.</p>
           <small>Junior</small>
-        </DevCard>
+        </DevCard> */}
       </main>
       <Footer />
     </>

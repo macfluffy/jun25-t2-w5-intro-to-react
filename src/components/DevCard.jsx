@@ -15,24 +15,32 @@ const Name = styled.h3`
 `;
 
 // Using props method
-// function DevCard({name, role, seniority}) {
-//   return (
-//     <Card>
-//       <Name>{name}</Name>
-//       <p>{role}</p>
-//       <small>{seniority}</small>
-//     </Card>
-//   )
-// }
-
-// Using the idea of props:children
-function DevCard({highlighted, children}) {
+function DevCard({name, role, seniority, isMentor}) {
   return (
-    <Card style = {{borderColor: highlighted ? '#ff0000ff' : '#363333ff'}}>
-      {children}
+    <Card>
+      <Name>{name}</Name>
+      <p>{role}</p>
+      <small>{seniority}</small>
+      {
+        // Condition && <Something />
+        isMentor && (
+            <span style = {{margin: "0.5rem", color: "#67127cff"}}>
+                Mentor
+            </span>
+        )
+      }
     </Card>
   )
 }
+
+// Using the idea of props:children
+// function DevCard({highlighted, children}) {
+//   return (
+//     <Card style = {{borderColor: highlighted ? '#ff0000ff' : '#363333ff'}}>
+//       {children}
+//     </Card>
+//   )
+// }
 
 export {
     DevCard,
