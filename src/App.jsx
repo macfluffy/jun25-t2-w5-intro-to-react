@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 //import Hello from "./components/Hello";
 import {DevCard, Name} from "./components/DevCard";
+import {useState} from "react";
 
 // Let's say we have some info we got from the database
 const developers = [
@@ -31,12 +32,27 @@ const developers = [
 
 // Main Website
 function App() {
+  const [query, setQuery] = useState("");
+
   return (
     <>
       <Header name = "User" />
+      <div>
+        <label>
+          Search devs: {" "}
+          <input 
+            type = "text"
+            value = {query}
+            placeholder = "Type a name..."
+            onChange = {(event) => setQuery(event.target.value)}
+          ></input>
+        </label>
+      </div>
       <main>
         {
-          developers.map((dev) => (
+          developers
+          .filter((dev) => dev.name.toLowerCase().includes(query.toLowerCase()))
+          .map((dev) => (
             <DevCard
               key = {dev.id}
               name = {dev.name}
