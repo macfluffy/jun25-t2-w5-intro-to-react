@@ -27,6 +27,10 @@ function DevCard({name, role, seniority, isMentor}) {
         setIsFavourite((previousValue) => !previousValue);
     }
 
+    const handleCardClick = () => {
+        console.log(`Clicked dev: ${name} ${role}`);
+    };
+
     return (
     <Card 
         style = {{
