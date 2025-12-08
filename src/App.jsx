@@ -32,26 +32,35 @@ const developers = [
 
 // Main Website
 function App() {
-  const [query, setQuery] = useState("");
+  const [inputQuery, setInputQuery] = useState("");
+  const [activeQuery, setActiveQuery] = useState("");
 
   return (
     <>
       <Header name = "User" />
-      <div>
-        <label>
-          Search devs: {" "}
-          <input 
-            type = "text"
-            value = {query}
-            placeholder = "Type a name..."
-            onChange = {(event) => setQuery(event.target.value)}
-          ></input>
-        </label>
-      </div>
+        <form onSubmit = {(event) => {
+              event.preventDefault();
+              setActiveQuery(inputQuery);
+              console.log("Search submitted: ", inputQuery);
+            }
+          }
+        >
+          <label>
+            Search devs: {" "}
+            <input 
+              type = "text"
+              value = {inputQuery}
+              placeholder = "Type a name..."
+              onChange = {(event) => setInputQuery(event.target.value)}
+            />
+          </label>
+          <button type = "submit">Search</button>
+        </form>
+      
       <main>
         {
           developers
-          .filter((dev) => dev.name.toLowerCase().includes(query.toLowerCase()))
+          .filter((dev) => dev.name.toLowerCase().includes(activeQuery.toLowerCase()))
           .map((dev) => (
             <DevCard
               key = {dev.id}
